@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<title>Mapa dodávateľov – FINAL PLUS verzia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" 
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin="">
+<style>
+  html,body{margin:0;height:100%;width:100%;}
+  #map{width:100%;height:100vh;}
+  .legend{
+    background:white;
+    padding:8px;
+    font-size:13px;
+    line-height:1.5;
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+const map = L.map('map').setView([49.5,16.5],5);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+ {attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+
+function add(lat,lng,color,text){
+ const icon=L.divIcon({
+ html:`<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'>
+ <circle cx='10' cy='10' r='8' fill='${color}' stroke='black' stroke-width='1'/>
+ </svg>`,iconSize:[22,22],iconAnchor:[11,11]});
+ L.marker([lat,lng],{icon}).addTo(map).bindPopup(text);
+}
+
+// 🔴 Poľsko
+add(51.695,17.438,'red','<b>ACOR</b><br>Krotoszyn (PL)');
+add(49.983,20.283,'red','<b>Agro Bio Produkt Sp. Zoo</b><br>Grodkowice (PL)');
+add(51.750,18.200,'red','<b>Best herbs sp. Zoo</b><br>Opatówek (PL)');
+add(51.250,22.566,'red','<b>Frunutex sp. z.o.o</b><br>Lublin (PL)');
+add(51.950,17.566,'red','<b>Martin Bauer Polska Sp.z.o.o.</b><br>Witaszyce (PL)');
+add(52.235,21.020,'red','<b>MEDPHARMHOLDING CDMO LLC</b><br>Varšava (PL)');
+add(52.225,21.010,'red','<b>Planteo Sp. Z.o.o.</b><br>Varšava (PL)'); /* mierne posunuté */
+add(51.760,18.091,'red','<b>PAULA Ingredients</b><br>Kalisz (PL)');
+add(52.200,18.666,'red','<b>PPHU "GAMA" Zbigniew Olejnicki</b><br>Osiek Mały (PL)');
+add(52.000,20.917,'red','<b>Premium Rosa sp.z.o.o</b><br>Złotokłos (PL)');
+add(52.733,23.583,'red','<b>RUNO SP z.o.o.</b><br>Hajnówka (PL)');
+
+// 🔵 Česko
+add(49.9715,16.9639,'blue','<b>AGRITEC</b><br>Šumperk (CZ)');
+add(50.092,14.463,'blue','<b>Hempoint s.r.o.</b><br>Praha – Karlín (CZ)');
+add(50.072,14.473,'blue','<b>MATE PLANET EUROPE s.r.o.</b><br>Praha 4 (CZ)'); /* oddelené */
+add(49.1234,14.2152,'blue','<b>BYLINY Mikeš s.r.o.</b><br>Číčenice (CZ)');
+add(50.0705,12.3831,'blue','<b>Herbona s.r.o.</b><br>Cheb (CZ)');
+add(49.0301,17.6592,'blue','<b>KAKAOVNÍK s.r.o.</b><br>Uherský Brod (CZ)');
+add(49.2375,13.5150,'blue','<b>Martin Sulán</b><br>Sušice (CZ)');
+add(50.0821,15.6325,'blue','<b>Mgr. Iva Junková</b><br>Křičeň (CZ)');
+add(49.3401,15.9328,'blue','<b>Náš kmín s.r.o.</b><br>Velké Meziříčí (CZ)');
+add(49.313,17.4665,'blue','<b>NESTOJ s.r.o.</b><br>Hulín (CZ)');
+add(49.8665,17.0231,'blue','<b>PRAGEROVY SADY LIBINA s.r.o.</b><br>Libina (CZ)');
+add(49.5402,18.2045,'blue','<b>Pohankový mlýn Šmajstrla s.r.o.</b><br>Frenštát p. R. (CZ)');
+add(50.4916,14.1708,'blue','<b>Severofrukt a.s.</b><br>Travčice (CZ)');
+add(49.8033,16.9912,'blue','<b>Úsovsko agro s.r.o.</b><br>Klopina (CZ)');
+add(50.0775,16.9360,'blue','<b>ÚSOVSKO FOOD a.s.</b><br>Hanušovice (CZ)');
+add(50.007,14.557,'blue','<b>Výzkumný ústav Silva Taroucy</b><br>Průhonice (CZ)');
+add(49.800,15.500,'blue','<b>Smrček Pavel</b><br>Česko – nezadaná presná poloha');
+
+// 🟢 Slovensko
+add(49.220,18.739,'green','<b>BIORUŽA s.r.o.</b><br>Žilina (SK)');
+add(48.377,17.588,'green','<b>Janové sady s.r.o.</b><br>Trnava (SK)');
+add(48.679,17.361,'green','<b>Leros Slovakia s.r.o.</b><br>Senica (SK)');
+add(49.087,18.641,'green','<b>P.D. Ackerland Rajec s.r.o.</b><br>Rajec (SK)');
+add(47.974,18.086,'green','<b>P.D. Tvrdošovce</b><br>Tvrdošovce (SK)');
+add(48.236,16.978,'green','<b>Tempesta s.r.o.</b><br>Bratislava – Devínska N. Ves (SK)');
+
+// ⚪ Nemecko
+add(51.800,10.233,'gray','<b>Alfred Galke GMBH</b><br>Bad Grund (DE)');
+add(49.967,10.233,'gray','<b>Heinrich KLENK GmbH Co KG</b><br>Schwebheim (DE)');
+add(49.767,10.367,'gray','<b>Krauter Mix GmbH</b><br>Abtswind (DE)');
+
+// 🟠 Albánsko
+add(40.708,19.952,'orange','<b>Gjedra Ltd.</b><br>Berat (AL)');
+add(41.130,20.095,'orange','<b>HERBA FRUCTUS NATYRORE SHPK</b><br>Elbasan (AL)');
+add(41.120,20.085,'orange','<b>ORGANIC TRADE ALBANIA sh.p.k</b><br>Elbasan (AL)'); /* posunuté o 0.01° */
+
+// 🟣 Maďarsko
+add(47.700,18.766,'purple','<b>Herbafarm Krf.</b><br>Leányvár (HU)');
+
+// 🟤 Egypt
+add(29.500,30.833,'brown','<b>King Herbs and Spice for Import and Export</b><br>Kom Oshim (EG)');
+
+// Legenda
+const legend = L.control({position:'bottomleft'});
+legend.onAdd = ()=>{
+ const div=L.DomUtil.create('div','legend');
+ div.innerHTML=`
+ <strong>Farby krajín</strong><br>
+ <span style='color:red'>●</span> Poľsko 
+ <span style='color:blue'>●</span> Česko 
+ <span style='color:green'>●</span> Slovensko<br>
+ <span style='color:gray'>●</span> Nemecko 
+ <span style='color:orange'>●</span> Albánsko 
+ <span style='color:purple'>●</span> Maďarsko 
+ <span style='color:brown'>●</span> Egypt
+ `;
+ return div;
+};
+legend.addTo(map);
+</script>
+</body>
+</html>
